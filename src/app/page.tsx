@@ -1,5 +1,5 @@
 import SvgSymbols from '@/components/SvgSymbols';
-import GhostTracker from '@/components/GhostTracker';
+// import GhostTracker from '@/components/GhostTracker';
 import ScrollReveal from '@/components/ScrollReveal';
 import Hero from '@/components/Hero';
 import FeedOffers from '@/components/FeedOffers';
@@ -14,7 +14,8 @@ export default function Home() {
   return (
     <>
       <SvgSymbols />
-      <GhostTracker />
+      {/* Fantasminha pausado: descomente para reativar */}
+      {/* <GhostTracker /> */}
       <ScrollReveal />
       <Xmas />
 

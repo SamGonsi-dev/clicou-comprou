@@ -78,46 +78,6 @@ export default function Xmas() {
       cleanups.push(() => { window.removeEventListener('resize', draw); box.innerHTML = ''; });
     })();
 
-    /* neve acumulando no pé do hero */
-    (() => {
-      const h = document.querySelector<HTMLElement>('.hero');
-      if (!h) return;
-      const dr = document.createElement('div');
-      dr.className = 'drift';
-      dr.setAttribute('aria-hidden', 'true');
-      h.appendChild(dr);
-      cleanups.push(() => dr.remove());
-      const seed = Array.from({ length: 80 }, () => Math.random());
-      const path = (w: number, H: number, lift: number, k: number) => {
-        const step = 90, n = Math.ceil(w / step) + 1, pts: number[][] = [];
-        for (let i = 0; i <= n; i++) pts.push([i * step, lift + seed[(i + k) % seed.length] * (H * 0.45 - lift * 0.3)]);
-        let d = 'M0,' + H + 'L0,' + pts[0][1].toFixed(1);
-        for (let j = 0; j < pts.length - 1; j++) {
-          const mx = (pts[j][0] + pts[j + 1][0]) / 2, my = (pts[j][1] + pts[j + 1][1]) / 2;
-          d += 'Q' + pts[j][0] + ',' + pts[j][1].toFixed(1) + ' ' + mx + ',' + my.toFixed(1);
-        }
-        return d + 'L' + w + ',' + H + 'Z';
-      };
-      const draw = () => {
-        const w = h.clientWidth, H = 48;
-        if (!w) return;
-        dr.innerHTML = `<svg viewBox="0 0 ${w} ${H}" preserveAspectRatio="none"><path d="${path(w, H, 2, 7)}" fill="#fff" opacity=".75"/><path d="${path(w, H, 10, 0)}" fill="#F6FCF8"/></svg>`;
-      };
-      draw();
-      window.addEventListener('resize', draw);
-      cleanups.push(() => window.removeEventListener('resize', draw));
-      if (reduced) { dr.style.setProperty('--sn', '.5'); return; }
-      const t0 = performance.now(), FULL = 120000;
-      let timer: ReturnType<typeof setTimeout>;
-      const grow = () => {
-        const t = Math.min(1, (performance.now() - t0) / FULL);
-        dr.style.setProperty('--sn', (0.04 + 0.96 * Math.sqrt(t)).toFixed(3));
-        if (t < 1) timer = setTimeout(grow, 1500);
-      };
-      grow();
-      cleanups.push(() => clearTimeout(timer));
-    })();
-
     if (!reduced) {
       /* neve caindo no cenário final e no hero */
       const flakes: HTMLElement[] = [];
