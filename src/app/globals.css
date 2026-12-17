@@ -67,7 +67,7 @@ p {
 .hero {
   background: radial-gradient(120% 70% at 50% 0%, #2BE27A 0%, var(--g) 38%, var(--gd) 100%);
   color: #fff;
-  padding-block: 28px 56px;
+  padding-block: 72px 56px;
   position: relative;
   overflow: hidden;
 }
@@ -75,10 +75,13 @@ p {
 .hero::before {
   content: "";
   position: absolute;
-  inset: -40% -20% auto -20%;
-  height: 120%;
+  left: 50%;
+  top: 50%;
+  width: 220vmax;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
   background: conic-gradient(
-    from 0deg at 50% 40%,
+    from 0deg at 50% 50%,
     rgba(255, 255, 255, 0.13) 0 8deg,
     transparent 8deg 24deg,
     rgba(255, 255, 255, 0.13) 24deg 32deg,
@@ -110,13 +113,16 @@ p {
     rgba(255, 255, 255, 0.13) 336deg 344deg,
     transparent 344deg 360deg
   );
-  animation: spin 60s linear infinite;
+  animation: spinc 60s linear infinite;
   pointer-events: none;
 }
 
-@keyframes spin {
+@keyframes spinc {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
   to {
-    transform: rotate(360deg);
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }
 
@@ -177,6 +183,7 @@ p {
 
 /* Mascote */
 .mascot {
+  overflow: visible;
   width: 150px;
   height: auto;
   filter: drop-shadow(0 22px 20px rgba(4, 42, 29, 0.42)) drop-shadow(0 4px 6px rgba(4, 42, 29, 0.25));
@@ -714,8 +721,11 @@ summary:focus-visible {
   background: var(--gdd);
   color: #fff;
   margin-top: 40px;
-  padding-block: 44px calc(40px + env(safe-area-inset-bottom, 0px));
+  padding-block: 44px 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   text-align: center;
+  position: relative;
+  overflow: hidden;
 }
 
 .final .wrap {
@@ -935,8 +945,48 @@ summary:focus-visible {
     opacity: 1;
     transform: none;
   }
-  .gh {
+  .gh,
+  .sleigh,
+  .flake {
     display: none;
   }
 }
 
+
+/* ===== Natal ===== */
+.lights { position: absolute; left: 0; right: 0; top: 0; height: 64px; pointer-events: none; z-index: 2; }
+.lights svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.lights .b, .fold .b { animation: tw 1.4s ease-in-out infinite alternate; filter: drop-shadow(0 0 6px currentColor); }
+@keyframes tw { from { opacity: 1; } to { opacity: .35; } }
+.fold { position: relative; z-index: 2; height: 52px; pointer-events: none; margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
+.fold svg { display: block; overflow: visible; }
+.fold + section { padding-top: 14px; }
+.fold + .final { margin-top: 8px; }
+.final .wrap { position: relative; z-index: 1; }
+.xmas { position: relative; z-index: 1; max-width: 620px; margin: 30px auto 0; }
+.xmas svg { display: block; width: 100%; height: auto; overflow: visible; }
+.xmas .rd { animation: gallop .9s ease-in-out infinite alternate; }
+.xmas .rd2 { animation-delay: .45s; }
+.xmas .star { animation: tw 1.2s ease-in-out infinite alternate; filter: drop-shadow(0 0 6px #FFC93C); }
+.xmas.xr { display: none; }
+.xmas.xr svg { transform: scaleX(-1); }
+@media (min-width: 1000px) {
+  .final .wrap { padding-bottom: 40px; }
+  .final .xmas { position: absolute; left: 0; bottom: env(safe-area-inset-bottom, 0px); margin: 0; width: min(560px, calc((100% - 600px) / 2)); }
+  .final .xmas.xr { display: block; left: auto; right: 0; }
+}
+.flake { position: absolute; top: -12px; border-radius: 50%; background: #fff; pointer-events: none; z-index: 0; animation: snow linear infinite; }
+.final .flake.f { z-index: 2; }
+@keyframes snow { to { transform: translate3d(var(--dx, 20px), var(--fy, 720px), 0); } }
+.drift { position: absolute; left: 0; right: 0; bottom: -1px; height: 48px; z-index: 1; pointer-events: none; transform-origin: 50% 100%; transform: scaleY(var(--sn, .04)); transition: transform 1.5s linear; }
+.drift svg { display: block; width: 100%; height: 100%; }
+.mascot .hat { pointer-events: none; }
+.sleigh { position: fixed; left: 0; top: 0; width: 260px; z-index: 14; pointer-events: none; transform: translate(-400px, 0); will-change: transform; }
+.gift { position: fixed; left: 0; top: 0; z-index: 13; pointer-events: none; background: var(--sun); color: var(--ink); font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .02em; white-space: nowrap; padding: 5px 10px; border-radius: 8px; border: 2px dashed rgba(6, 35, 25, .55); box-shadow: 0 6px 12px rgba(4, 42, 29, .25); will-change: transform, opacity; }
+.gift.r { background: #E8333A; color: #fff; border-color: rgba(255, 255, 255, .7); }
+.sleigh .in { animation: float 1.6s ease-in-out infinite; filter: drop-shadow(0 10px 8px rgba(4, 42, 29, .3)); }
+.sleigh svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sleigh .rd { animation: gallop .5s ease-in-out infinite alternate; }
+.sleigh .rd2 { animation-delay: .25s; }
+@keyframes gallop { to { transform: translateY(-4px); } }
+@media (max-width: 600px) { .sleigh { width: 180px; } .gift { font-size: 12px; padding: 4px 8px; } }

@@ -156,6 +156,12 @@ export default function Mascot() {
       </g>
       <ellipse className="cheek" cx="38" cy="90" rx="8" ry="5" fill="#FF8A80" opacity=".45" />
       <ellipse className="cheek" cx="122" cy="90" rx="8" ry="5" fill="#FF8A80" opacity=".45" />
+      <g className="hat" transform="translate(160 0) scale(-1 1)">
+        <path d="M44 16Q56 -16 98 -20Q128 -22 142 2L124 12Z" fill="#E8333A" stroke="#B81F2A" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M62 2Q78 -12 100 -14" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" opacity=".35" />
+        <rect x="34" y="8" width="96" height="17" rx="8.5" fill="#fff" stroke="#DDE7E1" strokeWidth="1.5" transform="rotate(-5 82 16)" />
+        <circle cx="142" cy="4" r="10" fill="#fff" stroke="#DDE7E1" strokeWidth="1.5" />
+      </g>
     </svg>
   );
 }

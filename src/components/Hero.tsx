@@ -4,6 +4,7 @@ import CTAButton from './CTAButton';
 export default function Hero() {
   return (
     <header className="hero band">
+      <div className="lights" aria-hidden="true" />
       <div className="wrap">
         <div className="brand">Clicou Comprou</div>
 

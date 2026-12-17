@@ -8,6 +8,7 @@ import Steps from '@/components/Steps';
 import FAQ from '@/components/FAQ';
 import FinalSection from '@/components/FinalSection';
 import FixedBottomBar from '@/components/FixedBottomBar';
+import Xmas from '@/components/Xmas';
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
       <SvgSymbols />
       <GhostTracker />
       <ScrollReveal />
+      <Xmas />
 
       <main>
         <Hero />

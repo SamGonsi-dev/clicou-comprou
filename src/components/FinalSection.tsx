@@ -1,4 +1,5 @@
 import CTAButton from './CTAButton';
+import { XMAS_LEFT, XMAS_RIGHT } from './xmasMarkup';
 
 export default function FinalSection() {
   return (
@@ -15,6 +16,8 @@ export default function FinalSection() {
           Valores e disponibilidade são definidos pelas lojas, que podem cancelar pedidos feitos com erro de preço.
         </p>
       </div>
+      <div className="xmas" aria-hidden="true" dangerouslySetInnerHTML={{ __html: XMAS_LEFT }} />
+      <div className="xmas xr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: XMAS_RIGHT }} />
     </footer>
   );
 }
